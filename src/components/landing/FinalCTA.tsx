@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -22,11 +23,15 @@ export const FinalCTA = () => {
             Join Digital Heroes and turn the game you already love into prizes, purpose, and impact.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button variant="hero" size="xl" className="group">
-              Start your membership
-              <ArrowRight className="transition-transform group-hover:translate-x-1" />
+            <Button asChild variant="hero" size="xl" className="group">
+              <Link to="/subscribe">
+                Start your membership
+                <ArrowRight className="transition-transform group-hover:translate-x-1" />
+              </Link>
             </Button>
-            <Button variant="ghost" size="xl">Read the FAQ</Button>
+            <Button asChild variant="ghost" size="xl">
+              <a href="#faq">Read the FAQ</a>
+            </Button>
           </div>
         </motion.div>
       </div>

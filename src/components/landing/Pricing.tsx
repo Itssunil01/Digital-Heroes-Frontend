@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -69,7 +70,9 @@ export const Pricing = () => {
                 <p className="mt-1 text-xs text-muted-foreground">Billed £{yearlyPrice} yearly</p>
               )}
             </div>
-            <Button variant="hero" size="lg">Subscribe now</Button>
+            <Button asChild variant="hero" size="lg">
+              <Link to="/subscribe">Subscribe now</Link>
+            </Button>
           </div>
 
           <div className="my-8 h-px w-full bg-border" />

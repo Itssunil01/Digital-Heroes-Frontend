@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Heart, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -29,11 +30,15 @@ export const Charity = () => {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button variant="charity" size="lg" className="group">
-                  Browse the directory
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                <Button asChild variant="charity" size="lg" className="group">
+                  <Link to="/charities">
+                    Browse the directory
+                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </Button>
-                <Button variant="outline" size="lg">Submit a charity</Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/charities/submit">Submit a charity</Link>
+                </Button>
               </div>
             </div>
 

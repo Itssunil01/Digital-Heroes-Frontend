@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroGlow from "@/assets/hero-glow.jpg";
@@ -59,12 +60,14 @@ export const Hero = () => {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
-          <Button variant="hero" size="xl" className="group">
-            Start your membership
-            <ArrowRight className="transition-transform group-hover:translate-x-1" />
+          <Button asChild variant="hero" size="xl" className="group">
+            <Link to="/subscribe">
+              Start your membership
+              <ArrowRight className="transition-transform group-hover:translate-x-1" />
+            </Link>
           </Button>
-          <Button variant="outline" size="xl">
-            See how draws work
+          <Button asChild variant="outline" size="xl">
+            <a href="#draws">See how draws work</a>
           </Button>
         </motion.div>
 

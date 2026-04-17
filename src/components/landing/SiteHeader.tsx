@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -50,8 +51,12 @@ export const SiteHeader = () => {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="ghost" size="sm">Sign in</Button>
-          <Button variant="hero" size="sm">Subscribe</Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/signin">Sign in</Link>
+          </Button>
+          <Button asChild variant="hero" size="sm">
+            <Link to="/subscribe">Subscribe</Link>
+          </Button>
         </div>
 
         <button
@@ -83,8 +88,12 @@ export const SiteHeader = () => {
                 </a>
               ))}
               <div className="mt-2 flex gap-2">
-                <Button variant="outline" className="flex-1">Sign in</Button>
-                <Button variant="hero" className="flex-1">Subscribe</Button>
+                <Button asChild variant="outline" className="flex-1">
+                  <Link to="/signin" onClick={() => setOpen(false)}>Sign in</Link>
+                </Button>
+                <Button asChild variant="hero" className="flex-1">
+                  <Link to="/subscribe" onClick={() => setOpen(false)}>Subscribe</Link>
+                </Button>
               </div>
             </div>
           </motion.div>
