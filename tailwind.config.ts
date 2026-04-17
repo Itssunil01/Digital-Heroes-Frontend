@@ -13,15 +13,35 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Space Grotesk", "Inter", "sans-serif"],
+      },
+      backgroundImage: {
+        "gradient-lime": "var(--gradient-lime)",
+        "gradient-radial-glow": "var(--gradient-radial-glow)",
+        "gradient-surface": "var(--gradient-surface)",
+        "gradient-charity": "var(--gradient-charity)",
+      },
+      boxShadow: {
+        glow: "var(--shadow-glow)",
+        "glow-soft": "var(--shadow-glow-soft)",
+        elevated: "var(--shadow-elevated)",
+        card: "var(--shadow-card)",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        "surface-1": "hsl(var(--surface-1))",
+        "surface-2": "hsl(var(--surface-2))",
+        "surface-3": "hsl(var(--surface-3))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
