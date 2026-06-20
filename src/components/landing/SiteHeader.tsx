@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -14,6 +14,9 @@ const links = [
 export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -21,6 +24,36 @@ export const SiteHeader = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // ✅ Detect logged-in user
+  useEffect(() => {
+    const loadUser = () => {
+      const token = localStorage.getItem("token");
+
+      if (token) {
+        try {
+          const payload = JSON.parse(atob(token.split(".")[1]));
+          setUser(payload);
+        } catch {
+          setUser(null);
+        }
+      } else {
+        setUser(null);
+      }
+    };
+
+    loadUser();
+    window.addEventListener("storage", loadUser);
+
+    return () => window.removeEventListener("storage", loadUser);
+  }, []);
+
+  // ✅ LOGOUT
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setUser(null);
+    navigate("/");
+  };
 
   return (
     <header
@@ -31,6 +64,8 @@ export const SiteHeader = () => {
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
+        
+        {/* Logo */}
         <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
             <span className="block h-2 w-2 rounded-full bg-background" />
@@ -38,6 +73,7 @@ export const SiteHeader = () => {
           Digital&nbsp;Heroes
         </a>
 
+        {/* Nav */}
         <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <a
@@ -50,15 +86,45 @@ export const SiteHeader = () => {
           ))}
         </nav>
 
+        {/* RIGHT SIDE */}
         <div className="hidden items-center gap-3 md:flex">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/signin">Sign in</Link>
-          </Button>
-          <Button asChild variant="hero" size="sm">
-            <Link to="/subscribe">Subscribe</Link>
-          </Button>
+          {!user ? (
+            <>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/signin">Sign in</Link>
+              </Button>
+
+              {/* ✅ NEW LOGIN BUTTON */}
+              <Button asChild variant="outline" size="sm">
+                <Link to="/login">Login</Link>
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild variant="hero" size="sm">
+                <Link to="/subscribe">Subscribe</Link>
+              </Button>
+
+              {/* Avatar */}
+              <div
+                onClick={() => navigate("/admin")}
+                className="w-9 h-9 rounded-full bg-[#A3FF12] text-black flex items-center justify-center font-bold cursor-pointer hover:scale-105 transition"
+              >
+                {user?.email?.[0]?.toUpperCase() || "U"}
+              </div>
+
+              {/* ✅ UPDATED LOGOUT UI */}
+              <button
+                onClick={handleLogout}
+                className="px-4 py-1.5 rounded-full border border-red-400 text-red-400 hover:bg-red-400 hover:text-black transition text-sm font-medium"
+              >
+                Logout
+              </button>
+            </>
+          )}
         </div>
 
+        {/* Mobile Toggle */}
         <button
           aria-label="Open menu"
           className="grid h-10 w-10 place-items-center rounded-full border border-border md:hidden"
@@ -68,6 +134,7 @@ export const SiteHeader = () => {
         </button>
       </div>
 
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -77,6 +144,7 @@ export const SiteHeader = () => {
             className="border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
+              
               {links.map((l) => (
                 <a
                   key={l.href}
@@ -87,13 +155,52 @@ export const SiteHeader = () => {
                   {l.label}
                 </a>
               ))}
+
               <div className="mt-2 flex gap-2">
-                <Button asChild variant="outline" className="flex-1">
-                  <Link to="/signin" onClick={() => setOpen(false)}>Sign in</Link>
-                </Button>
-                <Button asChild variant="hero" className="flex-1">
-                  <Link to="/subscribe" onClick={() => setOpen(false)}>Subscribe</Link>
-                </Button>
+                {!user ? (
+                  <>
+                    <Button asChild variant="outline" className="flex-1">
+                      <Link to="/signin" onClick={() => setOpen(false)}>
+                        Sign in
+                      </Link>
+                    </Button>
+
+                    <Button asChild variant="ghost" className="flex-1">
+                      <Link to="/login" onClick={() => setOpen(false)}>
+                        Login
+                      </Link>
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button asChild variant="hero" className="flex-1">
+                      <Link to="/subscribe" onClick={() => setOpen(false)}>
+                        Subscribe
+                      </Link>
+                    </Button>
+
+                    <div
+                      onClick={() => {
+                        navigate("/admin");
+                        setOpen(false);
+                      }}
+                      className="flex-1 flex items-center justify-center rounded-lg bg-[#A3FF12] text-black font-bold cursor-pointer"
+                    >
+                      {user?.email?.[0]?.toUpperCase() || "U"}
+                    </div>
+
+                    {/* MOBILE LOGOUT */}
+                    <button
+                      onClick={() => {
+                        handleLogout();
+                        setOpen(false);
+                      }}
+                      className="flex-1 rounded-lg border border-red-400 text-red-400 hover:bg-red-400 hover:text-black transition py-2"
+                    >
+                      Logout
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

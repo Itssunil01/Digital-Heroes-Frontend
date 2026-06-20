@@ -1,10 +1,23 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroGlow from "@/assets/hero-glow.jpg";
 
 export const Hero = () => {
+  const navigate = useNavigate();
+
+  // ✅ HANDLE SUBSCRIBE CLICK
+  const handleStartMembership = () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login"); // 🚀 redirect if not logged in
+    } else {
+      navigate("/subscribe"); // ✅ go to subscription
+    }
+  };
+
   return (
     <section id="top" className="relative isolate overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
       {/* background layers */}
@@ -60,12 +73,12 @@ export const Hero = () => {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
         >
-          <Button asChild variant="hero" size="xl" className="group">
-            <Link to="/subscribe">
-              Start your membership
-              <ArrowRight className="transition-transform group-hover:translate-x-1" />
-            </Link>
+          {/* 🔥 UPDATED BUTTON */}
+          <Button variant="hero" size="xl" className="group" onClick={handleStartMembership}>
+            Start your membership
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </Button>
+
           <Button asChild variant="outline" size="xl">
             <a href="#draws">See how draws work</a>
           </Button>
@@ -85,7 +98,9 @@ export const Hero = () => {
             { k: "100%", v: "transparent prize pool" },
           ].map((s) => (
             <div key={s.v} className="bg-surface-1 p-6 md:p-8">
-              <dt className="font-display text-3xl font-bold text-foreground md:text-4xl">{s.k}</dt>
+              <dt className="font-display text-3xl font-bold text-foreground md:text-4xl">
+                {s.k}
+              </dt>
               <dd className="mt-1 text-sm text-muted-foreground">{s.v}</dd>
             </div>
           ))}

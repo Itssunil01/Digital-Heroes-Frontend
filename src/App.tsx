@@ -9,6 +9,9 @@ import Subscribe from "./pages/Subscribe.tsx";
 import SignIn from "./pages/SignIn.tsx";
 import Charities from "./pages/Charities.tsx";
 import SubmitCharity from "./pages/SubmitCharity.tsx";
+import Login from "./pages/Loginin.tsx"
+import Admin from "./pages/admin.tsx";
+import ProtectedRoute from "./components/ProtectedRoutes.tsx";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +27,17 @@ const App = () => (
           <Route path="/signin" element={<SignIn />} />
           <Route path="/charities" element={<Charities />} />
           <Route path="/charities/submit" element={<SubmitCharity />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <Admin />
+            </ProtectedRoute>
+          }
+        />
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
